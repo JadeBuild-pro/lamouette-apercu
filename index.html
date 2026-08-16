@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Mouette — Discothèque Lacanau-Océan</title>
+<meta name="description" content="La Mouette, discothèque à deux minutes de la plage de Lacanau-Océan. Soirées mousse, DJ sets, ouvert toute la nuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#070D16;
+    --navy:#0E2A3D;
+    --foam:#F3EFE4;
+    --pink:#FF4D8D;
+    --lagoon:#2BE4C9;
+    --coral:#FF8A3D;
+    --line: rgba(243,239,228,0.14);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--foam);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.92;
+  }
+
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    background:linear-gradient(180deg, rgba(7,13,22,0.92), rgba(7,13,22,0));
+    backdrop-filter:blur(2px);
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand img{
+    width:44px;height:44px;border-radius:50%;
+    border:2px solid var(--foam);
+  }
+  .brand span{
+    font-family:'Anton',sans-serif;
+    font-size:1.15rem;
+    letter-spacing:0.03em;
+  }
+
+  nav{display:flex;gap:28px;font-size:0.85rem;letter-spacing:0.04em;text-transform:uppercase;}
+  nav a{opacity:0.8;transition:opacity .2s, color .2s;position:relative;}
+  nav a:hover{opacity:1;color:var(--lagoon);}
+
+  .nav-cta{
+    display:inline-block;
+    background:var(--pink);
+    color:var(--ink);
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:0.8rem;
+    font-weight:700;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+  }
+
+  .menu-toggle{display:none;background:none;border:none;color:var(--foam);font-size:1.6rem;cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-top:90px;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(255,77,141,0.28), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 85% 10%, rgba(43,228,201,0.18), transparent 60%),
+      var(--ink);
+    overflow:hidden;
+  }
+
+  .hero-grain{
+    position:absolute;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    pointer-events:none;
+  }
+
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--lagoon);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .hero-eyebrow::before{
+    content:"";
+    width:8px;height:8px;border-radius:50%;
+    background:var(--lagoon);
+    box-shadow:0 0 12px var(--lagoon);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.25;}}
+
+  .hero h1{
+    font-size:clamp(3.4rem, 10vw, 8.6rem);
+    color:var(--foam);
+  }
+  .hero h1 .accent{
+    color:transparent;
+    -webkit-text-stroke:2px var(--pink);
+  }
+
+  .hero-sub{
+    max-width:520px;
+    margin-top:26px;
+    font-size:1.08rem;
+    line-height:1.6;
+    color:rgba(243,239,228,0.78);
+  }
+
+  .hero-actions{
+    margin-top:38px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:15px 26px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:0.88rem;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{background:var(--pink);color:var(--ink);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,77,141,0.35);}
+  .btn-ghost{border:1.5px solid var(--line);color:var(--foam);}
+  .btn-ghost:hover{border-color:var(--lagoon);color:var(--lagoon);}
+
+  .hero-stats{
+    margin-top:64px;
+    display:flex;
+    gap:44px;
+    flex-wrap:wrap;
+  }
+  .stat .num{
+    font-family:'Anton',sans-serif;
+    font-size:2.1rem;
+    color:var(--lagoon);
+  }
+  .stat .lbl{
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:rgba(243,239,228,0.6);
+    margin-top:2px;
+  }
+
+  .hero-mascot{
+    position:absolute;
+    right:-40px;
+    bottom:-30px;
+    width:min(46vw, 480px);
+    opacity:0.95;
+    filter:drop-shadow(0 20px 50px rgba(0,0,0,0.5));
+  }
+  .hero-mascot img{width:100%;display:block;border-radius:26px 26px 0 0;}
+
+  /* ---------- FOAM WAVE SIGNATURE ---------- */
+  .foam-divider{
+    position:relative;
+    width:100%;
+    height:120px;
+    overflow:hidden;
+    background:var(--ink);
+  }
+  .foam-divider svg{position:absolute;bottom:-2px;width:100%;height:100%;}
+  .bubble{
+    position:absolute;
+    bottom:-20px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(243,239,228,0.9), rgba(243,239,228,0.05));
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0);opacity:0;}
+    10%{opacity:0.9;}
+    100%{transform:translateY(-140px) translateX(var(--drift, 10px));opacity:0;}
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:110px 0;position:relative;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--coral);
+    margin-bottom:14px;
+  }
+  .section-title{
+    font-size:clamp(2.2rem, 5vw, 3.6rem);
+    max-width:760px;
+    margin-bottom:26px;
+  }
+  .section-lead{
+    max-width:600px;
+    color:rgba(243,239,228,0.72);
+    font-size:1.05rem;
+    line-height:1.65;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{background:linear-gradient(180deg, var(--ink), #0A1826 60%, var(--ink));}
+  .about-grid{
+    margin-top:64px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+  }
+  .about-card{
+    background:var(--ink);
+    padding:36px 30px;
+  }
+  .about-card .ic{font-size:1.7rem;margin-bottom:16px;display:block;}
+  .about-card h3{font-family:'Space Grotesk',sans-serif;text-transform:none;font-size:1.05rem;font-weight:700;margin-bottom:10px;letter-spacing:0;}
+  .about-card p{font-size:0.92rem;line-height:1.6;color:rgba(243,239,228,0.68);}
+
+  /* ---------- GALLERY / EVENTS ---------- */
+  .events{background:var(--navy);}
+  .events-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+  }
+  .event-card{
+    position:relative;
+    border-radius:16px;
+    overflow:hidden;
+    aspect-ratio:3/4;
+    background:#000;
+    box-shadow:0 18px 40px rgba(0,0,0,0.35);
+    transition:transform .35s ease;
+  }
+  .event-card:hover{transform:translateY(-6px);}
+  .event-card img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .event-card:hover img{transform:scale(1.06);}
+  .event-tag{
+    position:absolute;top:14px;left:14px;
+    background:rgba(7,13,22,0.75);
+    backdrop-filter:blur(4px);
+    padding:6px 12px;
+    border-radius:999px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    border:1px solid var(--line);
+  }
+
+  /* ---------- INFOS / TICKET ---------- */
+  .infos{background:var(--ink);}
+  .ticket{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    background:linear-gradient(135deg, rgba(255,77,141,0.10), rgba(43,228,201,0.08));
+    border:1px solid var(--line);
+    border-radius:22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .ticket::before{
+    content:"";
+    position:absolute;
+    top:0;bottom:0;
+    left:calc(56% - 1px);
+    width:0;
+    border-left:2px dashed rgba(243,239,228,0.25);
+  }
+  .ticket-perf{
+    position:absolute;top:50%;left:56%;transform:translate(-50%,-50%);
+    width:34px;height:34px;background:var(--ink);border-radius:50%;
+  }
+  .ticket-main{padding:48px 44px;}
+  .ticket-main .mono{font-size:0.78rem;letter-spacing:0.1em;color:var(--lagoon);text-transform:uppercase;}
+  .ticket-main h3{font-size:2.1rem;margin:14px 0 22px;}
+  .hours-table{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:0.88rem;}
+  .hours-table tr{border-bottom:1px solid var(--line);}
+  .hours-table tr:last-child{border-bottom:none;}
+  .hours-table td{padding:10px 0;}
+  .hours-table td:first-child{text-transform:capitalize;color:rgba(243,239,228,0.7);}
+  .hours-table td:last-child{text-align:right;color:var(--foam);font-weight:600;}
+  .hours-table tr.today td{color:var(--coral);}
+
+  .ticket-side{
+    padding:48px 40px;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    justify-content:center;
+  }
+  .side-item{display:flex;gap:14px;align-items:flex-start;}
+  .side-item .ic{font-size:1.3rem;}
+  .side-item h4{font-size:0.95rem;font-family:'Space Grotesk';font-weight:700;margin-bottom:4px;}
+  .side-item p{font-size:0.86rem;color:rgba(243,239,228,0.68);line-height:1.5;}
+
+  /* ---------- AVIS ---------- */
+  .avis{background:var(--navy);}
+  .avis-grid{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:24px;
+  }
+  .avis-card{
+    background:rgba(7,13,22,0.5);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:34px;
+  }
+  .avis-card .score{
+    font-family:'Anton',sans-serif;
+    font-size:3rem;
+    color:var(--pink);
+  }
+  .avis-card .stars{color:var(--coral);letter-spacing:2px;margin:10px 0;}
+  .avis-card .src{font-size:0.82rem;color:rgba(243,239,228,0.6);}
+
+  /* ---------- CONTACT / MAP ---------- */
+  .contact{background:var(--ink);}
+  .contact-grid{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:stretch;
+  }
+  .map-card{
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:
+      linear-gradient(160deg, rgba(43,228,201,0.14), rgba(255,77,141,0.10)),
+      var(--navy);
+    min-height:340px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .map-card svg{width:60%;max-width:220px;opacity:0.9;}
+  .map-pin{
+    position:absolute;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .pin-dot{
+    width:18px;height:18px;border-radius:50%;
+    background:var(--pink);
+    box-shadow:0 0 0 8px rgba(255,77,141,0.18);
+  }
+  .contact-list{display:flex;flex-direction:column;gap:26px;justify-content:center;}
+  .contact-row{display:flex;gap:18px;align-items:flex-start;padding-bottom:24px;border-bottom:1px solid var(--line);}
+  .contact-row:last-child{border-bottom:none;padding-bottom:0;}
+  .contact-row .ic{font-size:1.5rem;}
+  .contact-row h4{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(243,239,228,0.55);margin-bottom:6px;}
+  .contact-row p, .contact-row a{font-size:1.05rem;font-weight:600;}
+  .contact-row a:hover{color:var(--lagoon);}
+
+  /* ---------- CTA FINAL ---------- */
+  .cta-final{
+    background:radial-gradient(ellipse 80% 100% at 50% 100%, rgba(255,77,141,0.25), transparent 60%), var(--ink);
+    text-align:center;
+    padding:130px 0 100px;
+  }
+  .cta-final h2{font-size:clamp(2.4rem,7vw,5rem);margin-bottom:24px;}
+  .cta-final p{color:rgba(243,239,228,0.7);max-width:480px;margin:0 auto 36px;font-size:1.05rem;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:#050A11;
+    padding:50px 0 30px;
+    border-top:1px solid var(--line);
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .footer-brand{display:flex;align-items:center;gap:12px;}
+  .footer-brand img{width:36px;height:36px;border-radius:50%;}
+  .footer-links{display:flex;gap:24px;font-size:0.85rem;}
+  .footer-links a{opacity:0.7;}
+  .footer-links a:hover{opacity:1;color:var(--lagoon);}
+  .footer-credit{
+    margin-top:34px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    font-size:0.78rem;
+    color:rgba(243,239,228,0.45);
+    text-align:center;
+  }
+  .footer-credit a{color:var(--lagoon);font-weight:600;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    nav{display:none;}
+    .menu-toggle{display:block;}
+    .about-grid{grid-template-columns:1fr;}
+    .events-grid{grid-template-columns:repeat(2,1fr);}
+    .ticket{grid-template-columns:1fr;}
+    .ticket::before, .ticket-perf{display:none;}
+    .avis-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .hero-mascot{display:none;}
+  }
+  @media (max-width:560px){
+    .events-grid{grid-template-columns:1fr;}
+    .wrap{padding:0 20px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="assets/logo.png" alt="Logo La Mouette">
+    <span>La Mouette</span>
+  </div>
+  <nav>
+    <a href="#concept">Concept</a>
+    <a href="#soirees">Soirées</a>
+    <a href="#infos">Infos</a>
+    <a href="#avis">Avis</a>
+    <a href="#contact" class="nav-cta">Nous contacter</a>
+  </nav>
+  <button class="menu-toggle" aria-label="Menu">☰</button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="wrap">
+    <div class="hero-eyebrow">Discothèque · Lacanau-Océan</div>
+    <h1>La<br>Mouette<span class="accent">.</span></h1>
+    <p class="hero-sub">À deux minutes de la plage, la seule discothèque de Lacanau-Océan qui fait mousser les nuits. Soirées mousse, DJ sets et ambiance jusqu'au bout de la nuit — entrée gratuite.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Infos &amp; réservations</a>
+      <a href="#soirees" class="btn btn-ghost">Voir la programmation</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">3.8★</div><div class="lbl">199 avis Google</div></div>
+      <div class="stat"><div class="num">86%</div><div class="lbl">recommandé (212 avis FB)</div></div>
+      <div class="stat"><div class="num">00h–05h</div><div class="lbl">ouvert toute la nuit</div></div>
+    </div>
+  </div>
+  <div class="hero-mascot">
+    <img src="assets/flyer_1_1.png" alt="Mascotte La Mouette édition été">
+  </div>
+</section>
+
+<!-- FOAM DIVIDER -->
+<div class="foam-divider" id="foam1">
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <path d="M0,40 C200,100 400,0 600,50 C800,100 1000,20 1200,60 L1200,120 L0,120 Z" fill="#0A1826"></path>
+  </svg>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="concept">
+  <div class="wrap">
+    <div class="eyebrow">// Le concept</div>
+    <h2 class="section-title">Une soirée les pieds dans le sable, la tête dans la mousse.</h2>
+    <p class="section-lead">La Mouette est la discothèque des plus de 25 ans à Lacanau-Océan. Entrée gratuite, ambiance mousse et sono jusqu'au petit matin, à deux minutes à pied de l'océan.</p>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <span class="ic">🏖️</span>
+        <h3>À deux minutes de la plage</h3>
+        <p>Terminez vos soirées d'été là où elles ont commencé — sable, air marin et dancefloor à quelques pas.</p>
+      </div>
+      <div class="about-card">
+        <span class="ic">🫧</span>
+        <h3>Soirées mousse iconiques</h3>
+        <p>Notre signature : des soirées mousse qui rassemblent la ville entière, plusieurs fois par saison.</p>
+      </div>
+      <div class="about-card">
+        <span class="ic">🎧</span>
+        <h3>DJ sets &amp; entrée libre</h3>
+        <p>Programmation de DJ résidents et invités, entrée gratuite, uniquement pour les 25 ans et plus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="foam-divider">
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <path d="M0,60 C200,10 400,110 600,50 C800,0 1000,90 1200,30 L1200,120 L0,120 Z" fill="#12324A"></path>
+  </svg>
+  <div class="bubble" style="left:10%;width:10px;height:10px;--drift:8px;animation-duration:5s;"></div>
+  <div class="bubble" style="left:30%;width:6px;height:6px;--drift:-6px;animation-duration:4s;animation-delay:1s;"></div>
+  <div class="bubble" style="left:55%;width:14px;height:14px;--drift:10px;animation-duration:6s;animation-delay:0.5s;"></div>
+  <div class="bubble" style="left:75%;width:8px;height:8px;--drift:-4px;animation-duration:4.5s;animation-delay:1.5s;"></div>
+  <div class="bubble" style="left:90%;width:12px;height:12px;--drift:6px;animation-duration:5.5s;animation-delay:0.8s;"></div>
+</div>
+
+<!-- EVENTS -->
+<section class="events" id="soirees">
+  <div class="wrap">
+    <div class="eyebrow">// L'ambiance</div>
+    <h2 class="section-title">Nos dernières affiches.</h2>
+    <p class="section-lead">Un aperçu de nos soirées passées et à venir — un avant-goût de ce qui vous attend sur le dancefloor.</p>
+
+    <div class="events-grid">
+      <div class="event-card"><span class="event-tag">Soirée Mousse</span><img src="assets/flyer_0_0.png" alt="Affiche Soirée Mousse - Première édition"></div>
+      <div class="event-card"><span class="event-tag">Halloween</span><img src="assets/flyer_0_1.png" alt="Affiche Scary Mouette - Halloween Party"></div>
+      <div class="event-card"><span class="event-tag">Fin de saison</span><img src="assets/flyer_0_2.png" alt="Affiche Soirée Mousse - La der des der"></div>
+      <div class="event-card"><span class="event-tag">Soirée DJ</span><img src="assets/flyer_1_0.png" alt="Affiche soirée avec DJ Lyrics"></div>
+      <div class="event-card"><span class="event-tag">Édition été</span><img src="assets/flyer_1_1.png" alt="Affiche Soirée Mousse édition été"></div>
+      <div class="event-card"><span class="event-tag">Sur le dancefloor</span><img src="assets/flyer_1_2.png" alt="Ambiance dancefloor La Mouette"></div>
+    </div>
+  </div>
+</section>
+
+<div class="foam-divider">
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <path d="M0,40 C200,100 400,0 600,50 C800,100 1000,20 1200,60 L1200,120 L0,120 Z" fill="#070D16"></path>
+  </svg>
+</div>
+
+<!-- INFOS PRATIQUES -->
+<section class="infos" id="infos">
+  <div class="wrap">
+    <div class="eyebrow">// Infos pratiques</div>
+    <h2 class="section-title">Votre billet pour la nuit.</h2>
+
+    <div class="ticket">
+      <div class="ticket-perf"></div>
+      <div class="ticket-main">
+        <div class="mono">Ouverture — 7j/7</div>
+        <h3>Horaires</h3>
+        <table class="hours-table">
+          <tr><td>Lundi</td><td>00:30 – 05:30</td></tr>
+          <tr><td>Mardi</td><td>00:30 – 05:30</td></tr>
+          <tr><td>Mercredi</td><td>00:30 – 05:30</td></tr>
+          <tr><td>Jeudi</td><td>00:30 – 05:30</td></tr>
+          <tr><td>Vendredi</td><td>00:30 – 05:30</td></tr>
+          <tr><td>Samedi</td><td>00:30 – 05:30</td></tr>
+          <tr><td>Dimanche</td><td>00:30 – 05:30</td></tr>
+        </table>
+      </div>
+      <div class="ticket-side">
+        <div class="side-item"><span class="ic">🎟️</span><div><h4>Entrée</h4><p>Gratuite — pas de réservation nécessaire sur place.</p></div></div>
+        <div class="side-item"><span class="ic">🕺</span><div><h4>Ambiance</h4><p>Un lieu réputé pour danser, avec une piste qui ne désemplit pas.</p></div></div>
+        <div class="side-item"><span class="ic">🔞</span><div><h4>Public</h4><p>Discothèque réservée aux personnes de plus de 25 ans.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="avis" id="avis">
+  <div class="wrap">
+    <div class="eyebrow">// Ce qu'on dit de nous</div>
+    <h2 class="section-title">La ville en parle.</h2>
+
+    <div class="avis-grid">
+      <div class="avis-card">
+        <div class="score">3.8/5</div>
+        <div class="stars">★★★★☆</div>
+        <p>199 avis vérifiés sur Google — établissement classé discothèque à Lacanau.</p>
+        <p class="src" style="margin-top:14px;">Source : Google</p>
+      </div>
+      <div class="avis-card">
+        <div class="score">86%</div>
+        <div class="stars">★★★★☆</div>
+        <p>Recommandé par la communauté sur 212 avis Facebook.</p>
+        <p class="src" style="margin-top:14px;">Source : Facebook</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">// Nous trouver</div>
+    <h2 class="section-title">On vous attend sur le dancefloor.</h2>
+
+    <div class="contact-grid">
+      <a href="https://www.google.com/maps/search/?api=1&query=4+Rue+Charles+Chaumet+33680+Lacanau" target="_blank" rel="noopener" class="map-card" aria-label="Voir l'itinéraire sur Google Maps">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 10C60 10 30 42 30 80c0 55 70 110 70 110s70-55 70-110c0-38-30-70-70-70z" fill="#FF4D8D" opacity="0.9"/>
+          <circle cx="100" cy="80" r="28" fill="#0E2A3D"/>
+        </svg>
+      </a>
+      <div class="contact-list">
+        <div class="contact-row">
+          <span class="ic">📍</span>
+          <div><h4>Adresse</h4><p>4 Rue Charles Chaumet, 33680 Lacanau</p></div>
+        </div>
+        <div class="contact-row">
+          <span class="ic">📞</span>
+          <div><h4>Téléphone</h4><a href="tel:+33668221837">06 68 22 18 37</a></div>
+        </div>
+        <div class="contact-row">
+          <span class="ic">✉️</span>
+          <div><h4>Email</h4><a href="mailto:lamouettelacanau@gmail.com">lamouettelacanau@gmail.com</a></div>
+        </div>
+        <div class="contact-row">
+          <span class="ic">📸</span>
+          <div><h4>Instagram</h4><a href="https://www.instagram.com/lamouette_lacanau" target="_blank" rel="noopener">@lamouette_lacanau</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;display:flex;">// Ce soir, c'est mousse</div>
+    <h2>On se voit<br>sur la piste ?</h2>
+    <p>Entrée gratuite, ambiance garantie. La Mouette vous attend à deux minutes de la plage de Lacanau-Océan.</p>
+    <a href="tel:+33668221837" class="btn btn-primary">Appeler l'établissement</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="Logo La Mouette">
+        <span style="font-family:'Anton',sans-serif;letter-spacing:0.02em;">La Mouette</span>
+      </div>
+      <div class="footer-links">
+        <a href="#concept">Concept</a>
+        <a href="#soirees">Soirées</a>
+        <a href="#infos">Infos</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-credit">
+      Site vitrine conçu par <a href="mailto:jade.build.pro@gmail.com">Jade Build</a> — création de sites pour indépendants &amp; établissements locaux.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
